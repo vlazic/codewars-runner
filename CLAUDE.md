@@ -3,13 +3,16 @@
 ## Project
 Node.js project using npm. Lock file: `package-lock.json`. Default branch: `master`.
 
-## Security patching (last patched: 2026-08-07)
-- `axios` is a **direct** dependency — update in `package.json` with `npm install axios@<version>`.
-  Note: axios is declared but **not imported anywhere** in the source (`new.js` scrapes with
-  playwright). It carries a large advisory surface for zero benefit — consider removing it.
+## Security patching (last patched: 2026-12-24)
+- There are no runtime `dependencies`. `axios` was removed on 2026-12-24: it was declared but
+  imported nowhere (`new.js` scrapes with playwright) and was the source of most alerts.
+  Do not re-add it unless code actually needs it.
 - `minimatch` is **transitive** (via jest, glob, npm-run-all) — resolved by `npm audit fix`
+- `cross-spawn`, `semver`, `js-yaml`, `brace-expansion` are **transitive** (npm-run-all, jest);
+  `npm audit fix` resolves them in range
 - `shell-quote` is **transitive** via `npm-run-all` 4.1.5, which has been unpublished and
-  unmaintained since 2018 and pins a vulnerable range. It is held safe by an `overrides` entry.
+  unmaintained since 2018 and pins a vulnerable range. It is held safe by an `overrides`
+  entry (`^1.11.0`: 1.8.4 to 1.10.0 carry a critical advisory).
 
 ### How to patch future vulnerabilities
 ```bash

@@ -17,11 +17,8 @@
   ],
   "author": "Vladimir Lazić <contact@vlazic.com> (https://vlazic.com/)",
   "license": "MIT",
-  "dependencies": {
-    "axios": "1.19.0"
-  },
   "overrides": {
-    "shell-quote": "^1.9.0"
+    "shell-quote": "^1.11.0"
   },
   "devDependencies": {
     "@codewars/test-compat": "1.1.0",
