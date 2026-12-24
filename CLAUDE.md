@@ -3,13 +3,12 @@
 ## Project
 Node.js project using npm. Lock file: `package-lock.json`. Default branch: `master`.
 
-## Security patching (last patched: 2026-08-07)
-- `axios` is a **direct** dependency — update in `package.json` with `npm install axios@<version>`.
-  Note: axios is declared but **not imported anywhere** in the source (`new.js` scrapes with
-  playwright). It carries a large advisory surface for zero benefit — consider removing it.
-- `minimatch` is **transitive** (via jest, glob, npm-run-all) — resolved by `npm audit fix`
-- `shell-quote` is **transitive** via `npm-run-all` 4.1.5, which has been unpublished and
-  unmaintained since 2018 and pins a vulnerable range. It is held safe by an `overrides` entry.
+## Security patching (last patched: 2026-12-24)
+- No runtime `dependencies`. `axios` and `concurrently` were removed as unused (`new.js` scrapes
+  with playwright); do not re-add them unless code imports them.
+- Everything else is **transitive** (via jest, npm-run-all) and `npm audit fix` resolves it in range.
+- `shell-quote` is the exception: `npm-run-all` 4.1.5 (unmaintained since 2018) pins a vulnerable
+  range, so an `overrides` entry holds it on a patched line.
 
 ### How to patch future vulnerabilities
 ```bash
@@ -28,7 +27,7 @@ If transitive deps can't be fixed by audit, add `"overrides"` in `package.json`:
 ```
 Then run `npm install` and confirm with `npm ls <pkg>` that it reports `overridden`.
 
-Use a **range** (`^1.9.0`), never an exact pin — exact pins go stale and silently become
+Use a **range** (`^<safe-version>`), never an exact pin — exact pins go stale and silently become
 vulnerable themselves.
 
 ### Verification (there is no build or lint script)
